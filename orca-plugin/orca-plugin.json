@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 2,
+  "id": "macload",
+  "name": "MacLoad",
+  "version": "0.1.0",
+  "description": "Muestra la carga de la Mac (memoria, swap, CPU y agentes abiertos) y avisa, sin bloquear, al abrir un agente con la Mac en amarillo o rojo.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "commands": [
+      { "id": "macload.summary", "title": "MacLoad: ver resumen de carga" }
+    ],
+    "statusBarItems": [
+      { "id": "load", "text": "MacLoad …", "icon": "gauge", "tone": "neutral", "tooltip": "Carga de la Mac", "command": "macload.summary" }
+    ],
+    "hooks": [
+      { "event": "agent.launch.before" }
+    ]
+  }
+}
